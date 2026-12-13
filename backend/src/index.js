@@ -47,6 +47,10 @@ app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(cookieParser());
 app.use(express.json())
 
+app.get('/', (req, res) => {
+    res.json({ status: 'ShopZinc backend is running' })
+})
+
 // import route from router folder
 const userRouter =  require('./routes/userRoutes.js')
 const productRouter = require('./routes/productRoutes.js')
