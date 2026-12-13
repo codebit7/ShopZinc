@@ -11,6 +11,9 @@ if (!process.env.SECRET_KEY) {
     process.exit(1)
 }
 
+app.get("/", (req, res) => {
+    res.json({ status: "ShopZinc backend is running" })
+})
 const app = express()
 
 // Why: hides "X-Powered-By: Express" so the stack is not advertised to scanners.

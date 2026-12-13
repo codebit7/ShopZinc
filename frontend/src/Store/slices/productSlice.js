@@ -148,7 +148,7 @@ const productSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchCategories.fulfilled, (state, action) => {
-        state.categories = action.payload;
+        state.categories = Array.isArray(action.payload) ? action.payload : [];
         state.loading = false;
       })
       .addCase(fetchCategories.rejected, (state, action) => {
